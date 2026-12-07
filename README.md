@@ -4,6 +4,10 @@ Local SearXNG deployment for the Core `web_search` tool. Adapted from
 `../nexus/websearch/`.
 Default endpoint: `http://127.0.0.1:18765/search`.
 
+Nexus Core vendors a copy of [`searxng/settings.yml`](searxng/settings.yml) at
+`nexus-core/nexus/search/settings.yml`. Nexus Prime checks that the two files
+match; edit them together.
+
 Run either Docker or Apple container, not both on the same port. The Docker
 Compose path was smoke-tested on 2026-10-29; the Apple `container` path was
 smoke-tested on 2026-10-30 with CLI 1.6.1 on Apple silicon. Both started and
@@ -92,3 +96,11 @@ second container on the same port will not help. For an existing SearXNG, enable
 `json` under `search.formats` in its settings, check whether its limiter blocks
 local requests, and restart that service. Alternatively stop the existing service
 before starting Nexus search. Nexus does not modify or replace that service.
+
+## Part of Nexus
+
+This repository is a component composed by
+[Nexus Prime](https://github.com/nottherealsanta/nexus), which includes it as a
+submodule and uses it as the local search backend. The compose file validates
+standalone with `docker compose config --quiet` after creating a `.env` with a
+`SEARXNG_SECRET`.

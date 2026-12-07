@@ -1,0 +1,14 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: printf 'SEARXNG_SECRET=%s\n' "$(openssl rand -hex 32)" > .env
+      - run: docker compose config --quiet
